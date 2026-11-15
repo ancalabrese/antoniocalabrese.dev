@@ -85,6 +85,25 @@ Each commit builds on its own and gets an agent review until LGTM (see `AGENTS.m
    `/<slug>/privacy-policy/` with correct breadcrumbs, and it is listed on the project
    page. Then delete the draft.
 
+5. **Make the Glimpse hero image fill its frame** (owner feedback after commit 4). The
+   file had transparent ~80px rounded corners baked in, and the rest was 76–100% opaque.
+   That left dark wedges inside the 20px rounded frame on the project page and the card.
+   Rebuild each corner by extrapolating the background:
+   - fit a quadratic surface per channel to the nearby background pixels, leaving out the
+     white artwork and refitting to drop outliers;
+   - blend the fit in, feathered over about 18px across the old arc;
+   - flatten onto `--bg-primary` (`#0a0a0a`), the colour the image already showed through
+     to, so the result is opaque and looks unchanged elsewhere.
+
+   Mirroring adjacent patches was tried first and rejected: the gradient is diagonal, so
+   it left visible arcs. This is an asset fix; no CSS changes.
+
+   *Verify:* the image is opaque (`srgb`, no alpha) and 1024×500. A 3×-scaled,
+   contrast-stretched (2%×2%) crop of each 160px corner shows no arc. Pixel profiles
+   across the old arc (y≈450–490 at x≈0–40, and x≈985–1023) step by no more than about 3
+   levels. Away from the corners, the image matches the old one flattened onto `#0a0a0a`.
+   Headless screenshots of `/glimpse/` and `/portfolio/` show the image filling its frame.
+
 ## Before merging
 
 - Confirm that the Cloudflare Pages `HUGO_VERSION` is ≥0.146 extended, ideally 0.168 to
