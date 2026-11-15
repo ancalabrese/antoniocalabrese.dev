@@ -74,7 +74,28 @@ also take over `/portfolio/`.
 - Project-specific pages go **flat** inside the bundle as leaf pages, for example
   `content/portfolio/glimpse/privacy-policy.md`, which is served at
   `/glimpse/privacy-policy/`. Do not nest further sections inside a project; the
-  permalink rules do not support it.
+  permalink rules do not support it. Create one with:
+  ```bash
+  hugo new content/portfolio/glimpse/privacy-policy.md --kind project-page
+  ```
+  It starts as a draft. When it is ready:
+  - fill in `description` (the build fails without it);
+  - remove `draft: true`;
+  - set `lastmod` to the publish date. Bump `lastmod` again on every substantive change
+    to the text, because it is shown as "Last updated".
+
+  It renders with `layouts/portfolio/single.html`. That template prints the app name above
+  the `<h1>` title, so the body must not start with its own `# Heading`. The
+  project page links to the sub-page automatically. Its `<title>` and JSON-LD name the
+  app ("Privacy Policy – Glimpse: Photo Widgets").
+- **Privacy policies for Play.** Paste `https://antoniocalabrese.dev/<slug>/privacy-policy/`
+  into Play Console, and never rename that file afterwards. The text must come from the
+  owner. Never invent it. Play expects the page itself, in HTML (not a link to a PDF), to:
+  - name the app and the developer;
+  - give a privacy contact;
+  - say what data is collected and shared;
+  - say how long data is kept;
+  - say how users can request deletion.
 - Card order on `/portfolio/` is `weight`, lowest first. `featured: true` puts a project in
   the top grid (max 4).
 

@@ -863,7 +863,10 @@ section {
     font-size: 1.05rem;
     line-height: 1.8;
 
-    p + p {
+    p + p,
+    ul + p,
+    ol + p,
+    table + p {
       margin-top: 1rem;
     }
 
@@ -872,8 +875,31 @@ section {
       font-size: 1.3rem;
     }
 
+    h3 {
+      margin: 1.5rem 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
     ul, ol {
       margin: 1rem 0 1rem 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    table {
+      width: 100%;
+      margin: 1rem 0;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--glass-border);
+      text-align: left;
+      vertical-align: top;
     }
 
     a {
@@ -901,6 +927,36 @@ section {
         color: var(--text-primary);
       }
     }
+  }
+}
+
+.project-subpage {
+  &__header {
+    margin-bottom: 1.5rem;
+  }
+
+  &__project {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  &__title {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__updated {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .project-page__body {
+    margin-top: 0;
   }
 }
 

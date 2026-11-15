@@ -2,6 +2,9 @@
 {{ $title := .Site.Title }}
 {{ if .IsHome }}
   {{ with .Site.Params.seoTitle }}{{ $title = . }}{{ end }}
+{{ else if and (eq .Section "portfolio") .IsPage }}
+  {{/* A project's sub-page must say which app it covers: "Privacy Policy – Glimpse" */}}
+  {{ $title = printf "%s – %s | %s" .Title .Parent.Title .Site.Title }}
 {{ else }}
   {{ $title = printf "%s | %s" .Title .Site.Title }}
 {{ end }}
@@ -125,6 +128,21 @@
 {{ else if eq .Layout "project" }}
 <script type="application/ld+json">
 {{ merge (dict "@context" "https://schema.org") (partial "project-schema.html" .) | jsonify | safeJS }}
+</script>
+{{ else if and (eq .Section "portfolio") .IsPage }}
+{{/* A project's own page, e.g. its privacy policy — tie it to the app it belongs to */}}
+{{ $sub := dict
+  "@context" "https://schema.org"
+  "@type" "WebPage"
+  "name" (printf "%s – %s" .Title .Parent.Title)
+  "description" $description
+  "url" .Permalink
+  "about" (dict "@type" (index (partial "project-schema.html" .Parent) "@type") "name" .Parent.Title "url" .Parent.Permalink)
+  "author" (dict "@type" "Person" "@id" (printf "%s#person" .Site.BaseURL) "name" .Site.Params.author)
+}}
+{{ if not .Lastmod.IsZero }}{{ $sub = merge $sub (dict "dateModified" (.Lastmod.Format "2006-01-02")) }}{{ end }}
+<script type="application/ld+json">
+{{ $sub | jsonify | safeJS }}
 </script>
 {{ else if eq .Section "blog" }}
 <script type="application/ld+json">

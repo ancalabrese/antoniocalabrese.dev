@@ -1,0 +1,29 @@
+{{/* A plain prose page that belongs to a project, e.g. /glimpse/privacy-policy/ */}}
+{{ define "main" }}
+{{ if eq .Parent.Path "/portfolio" }}
+  {{ errorf "%s: project pages go inside a project bundle (content/portfolio/<slug>/)" .File.Path }}
+{{ end }}
+{{ if and (not .Draft) (not .Description) }}
+  {{ errorf "%s: description is required — it is the search-result snippet" .File.Path }}
+{{ end }}
+<article class="project-page project-subpage">
+  <div class="container">
+
+    <a href="{{ .Parent.RelPermalink }}" class="project-page__back">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z" clip-rule="evenodd"/></svg>
+      {{ .Parent.Title }}
+    </a>
+
+    <header class="project-subpage__header">
+      <p class="project-subpage__project">{{ .Parent.Title }}</p>
+      <h1 class="project-subpage__title">{{ .Title }}</h1>
+      {{ if not .Lastmod.IsZero }}
+      <p class="project-subpage__updated">Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time></p>
+      {{ end }}
+    </header>
+
+    <div class="project-page__body">{{ .Content }}</div>
+
+  </div>
+</article>
+{{ end }}
