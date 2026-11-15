@@ -56,7 +56,8 @@ content renders through them. Do not mistake them for live code.
 
 Each project is a branch bundle at `content/portfolio/<slug>/_index.md`. The front matter is
 the data the cards and the structured data read from: `title`, `description`, `weight`,
-`featured`, `emoji`, `image`, `tags`, `action_label`, `action_url`. `description` is
+`featured`, `emoji`, `image`, `tags`, `action_label`, `action_url`, plus optional
+`app_category` (a Google `applicationCategory` value for Play apps) and `og_image`. `description` is
 required, and the build fails without it. The Markdown body is
 the long-form content of the project page. `hugo.toml` `[permalinks]` lifts these bundles
 to the site root, so `content/portfolio/glimpse/` is served at `/glimpse/`. They render
@@ -86,9 +87,10 @@ also take over `/portfolio/`.
   `description` of about 160 characters or less, a canonical URL, OG/Twitter tags and
   valid JSON-LD, all from `partials/seo.html`. After touching it, check the rendered
   JSON-LD parses, for example with `python3 -m json.tool`.
-- Inside `<script type="application/ld+json">`, write string values as
-  `"name": "{{ .Title }}"`. Hugo's html/template already escapes them into valid JSON.
-  **Never** pipe them through `jsonify` there, because it double-encodes.
+- Inside `<script type="application/ld+json">`, either write string values as
+  `"name": "{{ .Title }}"`, because html/template already escapes them into valid JSON, or
+  build a `dict`/`slice` and emit it with `{{ $obj | jsonify | safeJS }}`. **Never** use a
+  bare `jsonify` there, because it double-encodes into a string.
 - Outbound links: `target="_blank" rel="noopener"`.
 - Analytics events use `gtag(...)` and only fire in production builds. Reuse an existing
   event name before inventing a new one.

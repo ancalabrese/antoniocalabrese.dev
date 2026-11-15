@@ -10,6 +10,12 @@
 {{ $description := .Site.Params.description }}
 {{ with .Description }}{{ $description = . }}{{ else }}{{ with .Summary }}{{ $description = . | plainify | truncate 160 }}{{ end }}{{ end }}
 
+{{/* Share image — a page can set its own og_image (a ~1200x630 JPG/PNG). Project
+     heroes are not reused: they are WebP, which LinkedIn won't preview, and some are
+     small or transparent. */}}
+{{ $ogImage := .Site.Params.ogImage }}
+{{ with .Params.og_image }}{{ $ogImage = . }}{{ end }}
+
 {{/* Keywords — page-level overrides site default */}}
 {{ $keywords := .Site.Params.keywords }}
 {{ with .Params.keywords }}{{ $keywords = . }}{{ end }}
@@ -29,17 +35,17 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:locale" content="en_US">
-{{ with .Site.Params.ogImage }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+{{ with $ogImage }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
 
 {{/* Twitter Card */}}
-<meta name="twitter:card" content="{{ if .Site.Params.ogImage }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $description }}">
 {{ with .Site.Params.twitterHandle }}
 <meta name="twitter:site" content="{{ . }}">
 <meta name="twitter:creator" content="{{ . }}">
 {{ end }}
-{{ with .Site.Params.ogImage }}<meta name="twitter:image" content="{{ . | absURL }}">{{ end }}
+{{ with $ogImage }}<meta name="twitter:image" content="{{ . | absURL }}">{{ end }}
 
 {{/* Structured Data */}}
 {{ if .IsHome }}
@@ -100,7 +106,10 @@
 }
 </script>
 {{ else if eq .Path "/portfolio" }}
-{{ $projects := .Sections.ByWeight }}
+{{ $items := slice }}
+{{ range $i, $p := .Sections.ByWeight }}
+  {{ $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "item" (partial "project-schema.html" $p)) }}
+{{ end }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,40 +118,13 @@
   "description": "{{ $description }}",
   "url": "{{ .Permalink }}",
   "author": { "@id": "{{ .Site.BaseURL }}#person" },
-  "numberOfItems": {{ len $projects }},
-  "itemListElement": [
-    {{ range $i, $p := $projects }}{{ if $i }},{{ end }}
-    {{/* Store apps are SoftwareApplication; source-only tools are SoftwareSourceCode */}}
-    {{ $actionURL := $p.Params.action_url }}
-    {{ $isApp := and $actionURL (in $actionURL "play.google") }}
-    {{ $lang := "" }}
-    {{ if in $p.Params.tags "Golang" }}{{ $lang = "Go" }}{{ else if in $p.Params.tags "Kotlin" }}{{ $lang = "Kotlin" }}{{ end }}
-    {
-      "@type": "ListItem",
-      "position": {{ add $i 1 }},
-      "item": {
-        {{ if $isApp }}
-        "@type": "SoftwareApplication",
-        "applicationCategory": "MobileApplication",
-        "operatingSystem": "Android",
-        {{/* Free to download — Google wants price 0 rather than the property omitted */}}
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        {{ with $actionURL }}"installUrl": "{{ . }}",{{ end }}
-        {{ else }}
-        "@type": "SoftwareSourceCode",
-        {{ with $actionURL }}"codeRepository": "{{ . }}",{{ end }}
-        {{ end }}
-        {{ with $lang }}"programmingLanguage": "{{ . }}",{{ end }}
-        {{ with $p.Params.image }}"image": "{{ . | absURL }}",{{ end }}
-        "url": "{{ $p.Permalink }}",
-        "author": { "@id": "{{ $.Site.BaseURL }}#person" },
-        "name": "{{ $p.Title }}",
-        "description": "{{ $p.Description }}"
-      }
-    }
-    {{ end }}
-  ]
+  "numberOfItems": {{ len $items }},
+  "itemListElement": {{ $items | jsonify | safeJS }}
 }
+</script>
+{{ else if eq .Layout "project" }}
+<script type="application/ld+json">
+{{ merge (dict "@context" "https://schema.org") (partial "project-schema.html" .) | jsonify | safeJS }}
 </script>
 {{ else if eq .Section "blog" }}
 <script type="application/ld+json">
@@ -212,16 +194,22 @@
 </script>
 {{ end }}
 
-{{/* Breadcrumbs — every page sits one level under Home */}}
+{{/* Breadcrumbs — built from the page's real ancestry, e.g. Home › Projects › Glimpse */}}
 {{ if not .IsHome }}
+{{ $crumbs := slice }}
+{{ range $i, $p := .Ancestors.Reverse | append . }}
+  {{ $crumbs = $crumbs | append (dict
+    "@type" "ListItem"
+    "position" (add $i 1)
+    "name" (cond $p.IsHome "Home" $p.Title)
+    "item" $p.Permalink
+  ) }}
+{{ end }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ .Site.BaseURL }}" },
-    { "@type": "ListItem", "position": 2, "name": "{{ .Title }}", "item": "{{ .Permalink }}" }
-  ]
+  "itemListElement": {{ $crumbs | jsonify | safeJS }}
 }
 </script>
 {{ end }}

@@ -1,0 +1,34 @@
+{{/* schema.org object for one project page, shared by the project page itself and the
+     /portfolio/ ItemList. Store apps are MobileApplication; source-only tools are
+     SoftwareSourceCode. Returned as a dict — emit it with `jsonify | safeJS`. */}}
+{{ $p := . }}
+{{ $actionURL := $p.Params.action_url }}
+{{ $s := dict
+  "name" $p.Title
+  "description" $p.Description
+  "url" $p.Permalink
+  "author" (dict "@type" "Person" "@id" (printf "%s#person" site.BaseURL) "name" site.Params.author)
+}}
+{{ if and $actionURL (in $actionURL "play.google") }}
+  {{/* Free to download — Google wants price 0 rather than the property omitted.
+       There is deliberately no aggregateRating: Google's app rich result wants one, but
+       a rating must be visible on the page, so copying Play's numbers in would break
+       its structured-data policy. Without it the page is just ineligible for stars. */}}
+  {{ $s = merge $s (dict
+    "@type" "MobileApplication"
+    "applicationCategory" ($p.Params.app_category | default "UtilitiesApplication")
+    "operatingSystem" "Android"
+    "installUrl" $actionURL
+    "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
+  ) }}
+{{ else }}
+  {{ $s = merge $s (dict "@type" "SoftwareSourceCode") }}
+  {{ with $actionURL }}{{ $s = merge $s (dict "codeRepository" .) }}{{ end }}
+  {{ if in $p.Params.tags "Golang" }}
+    {{ $s = merge $s (dict "programmingLanguage" "Go") }}
+  {{ else if in $p.Params.tags "Kotlin" }}
+    {{ $s = merge $s (dict "programmingLanguage" "Kotlin") }}
+  {{ end }}
+{{ end }}
+{{ with $p.Params.image }}{{ $s = merge $s (dict "image" (. | absURL)) }}{{ end }}
+{{ return $s }}

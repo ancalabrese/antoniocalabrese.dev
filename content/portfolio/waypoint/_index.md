@@ -3,6 +3,7 @@ title: "Waypoint: GPS Test"
 description: "Professional GNSS status, barometric altimeter & Backtrack navigation tool."
 lastmod: 2026-11-15
 weight: 20
+app_category: "UtilitiesApplication"
 featured: true
 emoji: "🛰️"
 image: "/images/projects/waypoint-hero.webp"

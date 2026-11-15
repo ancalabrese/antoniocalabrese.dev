@@ -3,6 +3,7 @@ title: "Glimpse: Photo Widgets"
 description: "Aesthetic photo widgets & picture frames. Custom shapes, 3D cutouts & slideshows."
 lastmod: 2026-11-15
 weight: 10
+app_category: "LifestyleApplication"
 featured: true
 emoji: "👻"
 image: "/images/projects/glimpse-hero.webp"

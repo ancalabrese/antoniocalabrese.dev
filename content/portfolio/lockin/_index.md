@@ -3,6 +3,7 @@ title: "LockIn: Group workout tracker"
 description: "The only group workout tracker. If one fails, everyone fails."
 lastmod: 2026-11-15
 weight: 30
+app_category: "HealthApplication"
 featured: false
 emoji: "🔥"
 image: "/images/projects/lockin-hero.webp"

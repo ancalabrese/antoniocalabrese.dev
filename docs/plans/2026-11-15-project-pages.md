@@ -36,7 +36,8 @@ Branch: `project-pages` (worktree `../antoniocalabrese.dev-project-pages`)
 | Ordering | `weight` front matter, lowest first, matching today's array order | Preserves current order. Hugo's default page ordering is weight-based |
 | Slugs | `glimpse`, `waypoint`, `lockin`, `cyclops`, `reload`, `mc-cli`, `ws1cli`, `hoodwatch`, `aqi` | Short and brand-like. They become permanent public URLs (Play privacy links will point here) |
 | Long-form copy | Migrate the existing `long_description`. Where it is empty, the page shows the short description only | Writing new marketing copy is the owner's call. It is flagged as a follow-up, not invented |
-| Structured data on a project page | `SoftwareApplication` (Play apps) or `SoftwareSourceCode` (GitHub tools), with `url` = the page and the store/repo link as `installUrl`/`codeRepository` | Same split the portfolio ItemList already uses |
+| Structured data on a project page | `MobileApplication` (Play apps; `applicationCategory` from front matter) or `SoftwareSourceCode` (GitHub tools), with `url` = the page and the store/repo link as `installUrl`/`codeRepository`. No `aggregateRating` | Same split the portfolio ItemList already uses. Ratings must be visible on the page to be allowed in markup, so the apps are knowingly ineligible for star rich results |
+| Share image | Optional `og_image` front matter; otherwise the site default | The hero WebPs don't preview on LinkedIn, and some are small or transparent |
 | Project sub-pages | A `portfolio/single.html` layout for plain prose pages (privacy policy etc.), plus an archetype. No real sub-pages are created now | The request says "in the future". The mechanism should exist and be documented, but no legal text gets invented |
 
 ## Commits
@@ -67,8 +68,8 @@ Each commit builds on its own and gets an agent review until LGTM (see `AGENTS.m
    for all 9. Card hrefs point at `/<slug>/`. The JSON-LD parses. `/portfolio/` order and
    featured split are unchanged.
 3. **Structured data and meta for project pages.** In `seo.html`:
-   - A `SoftwareApplication` / `SoftwareSourceCode` block for project pages.
-   - `og:image` set to the project image when there is one.
+   - A `MobileApplication` / `SoftwareSourceCode` block for project pages.
+   - `og:image` from an optional `og_image` field, falling back to the site default.
    - Breadcrumbs built from the page's real ancestors: Home › Projects › Name, and one
      level deeper for sub-pages.
 
@@ -92,6 +93,8 @@ Each commit builds on its own and gets an agent review until LGTM (see `AGENTS.m
 
 ## Out of scope / follow-ups
 
+- A 1200×630 JPG/PNG share image (`og_image`) per project. Until then, project pages share
+  the site default.
 - Real long-form copy for each project page (most have no `long_description` today).
 - Actual privacy policies.
 - Pre-existing deprecation warnings: libsass → dartsass, and `.Site.LanguageCode`.

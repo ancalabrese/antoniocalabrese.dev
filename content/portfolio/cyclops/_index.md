@@ -3,6 +3,7 @@ title: "Cyclops for Mobicontrol"
 description: "Effortlessly manage and monitor devices enrolled in Mobicontrol while on the go."
 lastmod: 2026-11-15
 weight: 40
+app_category: "BusinessApplication"
 featured: true
 emoji: "📲"
 image: "/images/projects/cyclops-hero.webp"
