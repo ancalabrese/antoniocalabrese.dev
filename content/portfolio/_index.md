@@ -1,4 +1,11 @@
 ---
+# Each project bundle below renders with layouts/portfolio/project.html. The path target
+# keeps this from applying to the /portfolio/ listing itself.
+cascade:
+  - layout: project
+    target:
+      kind: section
+      path: "/portfolio/*"
 title: "Projects"
 lastmod: 2026-08-21
 description: "Projects by Antonio Calabrese — indie Android apps, Go backends, and open-source tools. Software Engineer at Google and indie developer."

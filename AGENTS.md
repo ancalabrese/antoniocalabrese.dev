@@ -38,9 +38,10 @@ errors** compared to `main`. Two deprecation warnings are known and pre-existing
 
 | Path | What lives there |
 |------|------------------|
-| `hugo.toml` | Site config, plus site-wide data in `[params]`: nav, social links, projects, blog articles |
+| `hugo.toml` | Site config, plus site-wide data in `[params]`: nav, social links, blog articles |
 | `content/about/`, `content/blog/` | Single-page sections. Their data comes from `[params]` |
 | `content/portfolio/_index.md` | The `/portfolio/` listing page |
+| `content/portfolio/<slug>/` | One branch bundle per project, served at **`/<slug>/`** (see below) |
 | `layouts/` | All templates. `partials/seo.html` holds every meta tag and all JSON-LD |
 | `assets/scss/main.scss` | All styles. CSS custom properties are defined in `:root` |
 | `static/` | Copied as-is: images, `robots.txt`, `app-ads.txt` |
@@ -51,6 +52,31 @@ errors** compared to `main`. Two deprecation warnings are known and pre-existing
 `layouts/travel/`, `social/`, `categories/` and `posts/` are unused theme leftovers. No
 content renders through them. Do not mistake them for live code.
 
+### Projects
+
+Each project is a branch bundle at `content/portfolio/<slug>/_index.md`. The front matter is
+the data the cards and the structured data read from: `title`, `description`, `weight`,
+`featured`, `emoji`, `image`, `tags`, `action_label`, `action_url`. `description` is
+required, and the build fails without it. The Markdown body is
+the long-form content of the project page. `hugo.toml` `[permalinks]` lifts these bundles
+to the site root, so `content/portfolio/glimpse/` is served at `/glimpse/`. They render
+with `layouts/portfolio/project.html`, which is selected by a `cascade` in
+`content/portfolio/_index.md`. Do not add a `layouts/portfolio/section.html`: it would
+also take over `/portfolio/`.
+
+- **The slug is a public URL.** Pick it once. Never rename it: Play Console privacy-policy
+  links and search results point at it.
+- A slug must not collide with a top-level section (`about`, `blog`, `portfolio`), or
+  with anything at the top of `static/` (`images`, `robots.txt`, …) or generated there
+  (`index.xml`, `sitemap.xml`, `404.html`). The portfolio template fails the build if it
+  does.
+- Project-specific pages go **flat** inside the bundle as leaf pages, for example
+  `content/portfolio/glimpse/privacy-policy.md`, which is served at
+  `/glimpse/privacy-policy/`. Do not nest further sections inside a project; the
+  permalink rules do not support it.
+- Card order on `/portfolio/` is `weight`, lowest first. `featured: true` puts a project in
+  the top grid (max 4).
+
 ## Conventions
 
 - **Never hardcode colours in layouts.** Use the CSS variables in `main.scss` (`--primary-color`,
@@ -60,8 +86,9 @@ content renders through them. Do not mistake them for live code.
   `description` of about 160 characters or less, a canonical URL, OG/Twitter tags and
   valid JSON-LD, all from `partials/seo.html`. After touching it, check the rendered
   JSON-LD parses, for example with `python3 -m json.tool`.
-- Escape user-facing strings that land in JSON-LD with `jsonify` rather than
-  hand-quoting them.
+- Inside `<script type="application/ld+json">`, write string values as
+  `"name": "{{ .Title }}"`. Hugo's html/template already escapes them into valid JSON.
+  **Never** pipe them through `jsonify` there, because it double-encodes.
 - Outbound links: `target="_blank" rel="noopener"`.
 - Analytics events use `gtag(...)` and only fire in production builds. Reuse an existing
   event name before inventing a new one.

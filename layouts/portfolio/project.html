@@ -1,0 +1,53 @@
+{{ define "main" }}
+<article class="project-page">
+  <div class="container">
+
+    <a href="{{ .Parent.RelPermalink }}" class="project-page__back">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z" clip-rule="evenodd"/></svg>
+      All projects
+    </a>
+
+    <header class="project-hero">
+      {{ with .Params.image }}
+      <div class="project-hero__media">
+        <img src="{{ . }}" alt="" fetchpriority="high">
+      </div>
+      {{ else }}
+      <div class="project-hero__media project-hero__media--placeholder" aria-hidden="true">
+        {{ with .Params.emoji }}<span class="project-hero__emoji">{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+
+      <h1 class="project-hero__title">{{ .Title }}</h1>
+      <p class="project-hero__lead">{{ .Description }}</p>
+
+      {{ with .Params.tags }}
+      <div class="project-hero__chips">
+        {{ range . }}<span class="chip">{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+
+      {{ with .Params.action_url }}
+      <a href="{{ . }}" class="project-hero__action" target="_blank" rel="noopener"
+         onclick="gtag('event', 'project_action_click', { project_name: '{{ $.Title }}', url: '{{ . }}' })">
+        {{ $.Params.action_label | default "View project" }}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg>
+      </a>
+      {{ end }}
+    </header>
+
+    {{ with .Content }}
+    <div class="project-page__body">{{ . }}</div>
+    {{ end }}
+
+    {{ with .RegularPages }}
+    <nav class="project-page__links" aria-label="More about {{ $.Title }}">
+      <ul>
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      </ul>
+    </nav>
+    {{ end }}
+
+  </div>
+</article>
+{{ end }}

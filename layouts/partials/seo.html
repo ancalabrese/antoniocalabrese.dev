@@ -99,7 +99,8 @@
   }
 }
 </script>
-{{ else if eq .Section "portfolio" }}
+{{ else if eq .Path "/portfolio" }}
+{{ $projects := .Sections.ByWeight }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -108,13 +109,14 @@
   "description": "{{ $description }}",
   "url": "{{ .Permalink }}",
   "author": { "@id": "{{ .Site.BaseURL }}#person" },
-  "numberOfItems": {{ len .Site.Params.projects }},
+  "numberOfItems": {{ len $projects }},
   "itemListElement": [
-    {{ range $i, $p := .Site.Params.projects }}{{ if $i }},{{ end }}
+    {{ range $i, $p := $projects }}{{ if $i }},{{ end }}
     {{/* Store apps are SoftwareApplication; source-only tools are SoftwareSourceCode */}}
-    {{ $isApp := and $p.action_url (in $p.action_url "play.google") }}
+    {{ $actionURL := $p.Params.action_url }}
+    {{ $isApp := and $actionURL (in $actionURL "play.google") }}
     {{ $lang := "" }}
-    {{ if in $p.tags "Golang" }}{{ $lang = "Go" }}{{ else if in $p.tags "Kotlin" }}{{ $lang = "Kotlin" }}{{ end }}
+    {{ if in $p.Params.tags "Golang" }}{{ $lang = "Go" }}{{ else if in $p.Params.tags "Kotlin" }}{{ $lang = "Kotlin" }}{{ end }}
     {
       "@type": "ListItem",
       "position": {{ add $i 1 }},
@@ -125,16 +127,17 @@
         "operatingSystem": "Android",
         {{/* Free to download — Google wants price 0 rather than the property omitted */}}
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        {{ with $actionURL }}"installUrl": "{{ . }}",{{ end }}
         {{ else }}
         "@type": "SoftwareSourceCode",
-        {{ with $p.action_url }}"codeRepository": "{{ . }}",{{ end }}
+        {{ with $actionURL }}"codeRepository": "{{ . }}",{{ end }}
         {{ end }}
         {{ with $lang }}"programmingLanguage": "{{ . }}",{{ end }}
-        {{ with $p.image }}"image": "{{ . | absURL }}",{{ end }}
-        {{ with $p.action_url }}"url": "{{ . }}",{{ end }}
+        {{ with $p.Params.image }}"image": "{{ . | absURL }}",{{ end }}
+        "url": "{{ $p.Permalink }}",
         "author": { "@id": "{{ $.Site.BaseURL }}#person" },
-        "name": "{{ $p.name }}",
-        "description": "{{ $p.short_description }}"
+        "name": "{{ $p.Title }}",
+        "description": "{{ $p.Description }}"
       }
     }
     {{ end }}

@@ -1,6 +1,22 @@
 {{ define "main" }}
-{{ $featured := where .Site.Params.projects "featured" true }}
-{{ $others   := where .Site.Params.projects "featured" "ne" true }}
+{{ $projects := .Sections.ByWeight }}
+{{ $featured := where $projects "Params.featured" true }}
+{{ $others   := where $projects "Params.featured" "ne" true }}
+
+{{/* Projects are served from the site root, so a slug must not shadow a section,
+     a static file or a generated file — Hugo would silently overwrite one of them. */}}
+{{ $reserved := slice "index.xml" "sitemap.xml" "404.html" }}
+{{ range site.Sections }}{{ $reserved = $reserved | append (path.Base .RelPermalink) }}{{ end }}
+{{ range os.ReadDir "static" }}{{ $reserved = $reserved | append .Name }}{{ end }}
+{{ range $projects }}
+  {{ if in $reserved (path.Base .RelPermalink) }}
+    {{ errorf "project %q is served at %s, which is reserved — pick another slug" .File.Dir .RelPermalink }}
+  {{ end }}
+  {{/* It is the card text, the page lead and the meta description all at once */}}
+  {{ if not .Description }}
+    {{ errorf "project %q has no description" .File.Dir }}
+  {{ end }}
+{{ end }}
 
 <div class="projects-page">
   <div class="container">
