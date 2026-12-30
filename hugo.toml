@@ -31,9 +31,10 @@ title = "Antonio Calabrese"
   googleAnalytics = "G-84ZB543WE7"
 
   profileImage = "/images/og-image.jpg"
-  aboutMe = """By day, I do Android Enterprise stuff at Google. Before bedtime, I’m deep in Kotlin, Jetpack Compose, and Golang. I love TUIs and prefer them to GUIs.
-When I'm not debugging you'll find me planning my next surf trip, at the squat rack or munching on pizza.
-I'm forever building side projects that (this time, I swear) will make it to production."""
+  aboutMe = """👨🏻‍💻 I do Android Enterprise stuff at Google.
+After hours, I'm deep in Android development, Go, and agentic workflows. I love experimenting with new ways to let agents do the heavy lifting.
+When I'm not debugging, you'll find me planning my next surf trip, at the squat rack, or munching on pizza.
+I'm forever building side projects that (this time, I swear) will make it to production. 🚀"""
 
   # SEO
   seoTitle    = "Antonio Calabrese | Software Engineer & Indie Developer"
@@ -61,16 +62,12 @@ I'm forever building side projects that (this time, I swear) will make it to pro
     url = "https://github.com/ancalabrese"
     external = true
 
-  [[params.nav]]
-    label = "Resume"
-    url = "https://docs.google.com/document/d/15Fj7Frs1Hzu3D2p9LWNXhAVQ4_EwssLYWUxMc8l1Jlg"
-    external = true
-
   # Homepage social icon row
   [params.social_icons]
     email    = "mailto:anjcalabrese@gmail.com"
     github   = "https://github.com/ancalabrese"
     linkedin = "https://linkedin.com/in/antoniogcalabrese"
+    medium   = "https://medium.com/@ancalabrese"
 
   # Social / contact links
   [[params.social]]
