@@ -7,6 +7,7 @@ class NomadTheme {
   init() {
     this.setupNavigation();
     this.setupNavScroll();
+    this.setupHomeInteractions();
     this.setupAccessibility();
     this.setupTouchGestures();
   }
@@ -91,6 +92,25 @@ class NomadTheme {
     });
     activeLink.classList.add('active');
     activeLink.setAttribute('aria-current', 'page');
+  }
+
+  // Home page interactive touches (activity cycle)
+  setupHomeInteractions() {
+    const activityBtn = document.getElementById('hero-activity');
+    if (!activityBtn) return;
+    let items = [];
+    try { items = JSON.parse(activityBtn.dataset.activities || '[]'); } catch (_) {}
+    const textEl = activityBtn.querySelector('.hero-activity__text');
+    if (items.length > 1 && textEl) {
+      let idx = 0;
+      activityBtn.addEventListener('click', () => {
+        idx = (idx + 1) % items.length;
+        textEl.textContent = items[idx];
+        if (this.liveRegion) {
+          this.liveRegion.textContent = items[idx];
+        }
+      });
+    }
   }
 
   // Accessibility improvements
