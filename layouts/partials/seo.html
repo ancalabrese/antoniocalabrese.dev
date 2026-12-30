@@ -86,26 +86,30 @@
 }
 </script>
 {{ else if eq .Section "about" }}
+{{ $sameAs := slice }}
+{{ range .Site.Params.social }}{{ $sameAs = $sameAs | append .url }}{{ end }}
+{{ $aboutDesc := .Site.Params.aboutMe | replaceRE `\s+` " " | strings.TrimSpace | truncate 200 | htmlUnescape }}
+{{ $profile := dict
+  "@context" "https://schema.org"
+  "@type" "ProfilePage"
+  "name" $title
+  "description" $description
+  "url" .Permalink
+  "mainEntity" (dict
+    "@type" "Person"
+    "@id" (printf "%s#person" .Site.BaseURL)
+    "name" .Site.Params.author
+    "image" (.Site.Params.ogImage | absURL)
+    "jobTitle" (default .Site.Params.subtitle .Site.Params.jobTitle)
+    "worksFor" (dict "@type" "Organization" "name" .Site.Params.workplace)
+    "address" (dict "@type" "PostalAddress" "addressLocality" .Site.Params.location)
+    "knowsAbout" (slice "Android Development" "Kotlin" "Jetpack Compose" "Go" "Golang" "Software Engineering" "Indie App Development" "Backend Engineering" "Mobile Development")
+    "description" $aboutDesc
+    "sameAs" $sameAs
+  )
+}}
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "name": "{{ $title }}",
-  "description": "{{ $description }}",
-  "url": "{{ .Permalink }}",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": "{{ .Site.BaseURL }}#person",
-    "name": "{{ .Site.Params.author }}",
-    "image": "{{ .Site.Params.ogImage | absURL }}",
-    "jobTitle": "{{ with .Site.Params.jobTitle }}{{ . }}{{ else }}{{ .Site.Params.subtitle }}{{ end }}",
-    "worksFor": { "@type": "Organization", "name": "{{ .Site.Params.workplace }}" },
-    "address": { "@type": "PostalAddress", "addressLocality": "{{ .Site.Params.location }}" },
-    "knowsAbout": ["Android Development", "Kotlin", "Jetpack Compose", "Go", "Golang", "Software Engineering", "Indie App Development", "Backend Engineering", "Mobile Development"],
-    "description": "{{ .Site.Params.aboutMe | truncate 200 }}",
-    "sameAs": [{{ range $i, $s := .Site.Params.social }}{{ if $i }},{{ end }}"{{ $s.url }}"{{ end }}]
-  }
-}
+{{ $profile | jsonify | safeJS }}
 </script>
 {{ else if eq .Path "/portfolio" }}
 {{ $items := slice }}
