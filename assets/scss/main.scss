@@ -549,34 +549,6 @@ section {
   }
 }
 
-// Particles
-.particles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.particle {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: var(--primary-color);
-  border-radius: 50%;
-  animation: float 6s infinite linear;
-  will-change: transform;
-}
-
-@keyframes float {
-  0% { transform: translateY(100vh) scale(0); }
-  10% { transform: translateY(90vh) scale(1); }
-  90% { transform: translateY(10vh) scale(1); }
-  100% { transform: translateY(0vh) scale(0); }
-}
-
 // Mobile styles
 @media (max-width: 768px) {
   .nav-links {
@@ -1284,10 +1256,6 @@ section {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  
-  .particle {
-    display: none;
   }
 }
 

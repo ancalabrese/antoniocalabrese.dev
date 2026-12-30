@@ -7,7 +7,6 @@ class NomadTheme {
   init() {
     this.setupNavigation();
     this.setupNavScroll();
-    this.setupParticles();
     this.setupAccessibility();
     this.setupTouchGestures();
   }
@@ -92,42 +91,6 @@ class NomadTheme {
     });
     activeLink.classList.add('active');
     activeLink.setAttribute('aria-current', 'page');
-  }
-
-  // Lazy-loaded particles
-  setupParticles() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-
-    const particlesContainer = document.getElementById('particles');
-    if (!particlesContainer) return;
-
-    // Intersection Observer for lazy loading
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          this.createParticles();
-          observer.disconnect();
-        }
-      });
-    });
-
-    observer.observe(document.querySelector('.hero'));
-  }
-
-  createParticles() {
-    const particlesContainer = document.getElementById('particles');
-    const particleCount = window.innerWidth < 768 ? 25 : 50; // Fewer on mobile
-    
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement('div');
-      particle.classList.add('particle');
-      particle.style.left = Math.random() * 100 + '%';
-      particle.style.animationDelay = Math.random() * 6 + 's';
-      particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
-      particlesContainer.appendChild(particle);
-    }
   }
 
   // Accessibility improvements
