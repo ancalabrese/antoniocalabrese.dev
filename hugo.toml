@@ -71,7 +71,6 @@ I'm forever building side projects that (this time, I swear) will make it to pro
     email    = "mailto:anjcalabrese@gmail.com"
     github   = "https://github.com/ancalabrese"
     linkedin = "https://linkedin.com/in/antoniogcalabrese"
-    instagram = "https://github.com/anclabrese"
 
   # Social / contact links
   [[params.social]]
@@ -79,7 +78,7 @@ I'm forever building side projects that (this time, I swear) will make it to pro
     class = "github"
     icon = "💻"
     description = ""
-    url = "https://github.com/anclabrese"
+    url = "https://github.com/ancalabrese"
     button_text = "View Profile"
 
   [[params.social]]
