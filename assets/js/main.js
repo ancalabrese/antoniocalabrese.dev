@@ -25,6 +25,7 @@ class NomadTheme {
     const navLinks = document.querySelectorAll('.nav-links a');
     const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
     const navLinksContainer = document.querySelector('.nav-links');
+    if (!navLinksContainer) return;
 
     // Mobile menu toggle
     if (mobileMenuBtn) {

@@ -18,7 +18,7 @@
         </linearGradient>
       </defs>
     </svg>
-    {{ partial "header.html" . }}
+    {{ if not .IsHome }}{{ partial "header.html" . }}{{ end }}
     <main id="main" role="main">
         {{ block "main" . }}{{ end }}
     </main>
