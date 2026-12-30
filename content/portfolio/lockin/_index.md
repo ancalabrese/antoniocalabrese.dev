@@ -7,7 +7,6 @@ app_category: "HealthApplication"
 featured: false
 emoji: "🔥"
 icon: "/images/projects/lockin-icon.webp"
-image: "/images/projects/lockin-hero.webp"
 tags: ["Android", "Kotlin", "Compose"]
 action_label: "Download on Play"
 action_url: "https://play.google.com/store/apps/details?id=lockin.streak.counter.gym"

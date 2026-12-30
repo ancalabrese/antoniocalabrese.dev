@@ -56,14 +56,17 @@ content renders through them. Do not mistake them for live code.
 
 Each project is a branch bundle at `content/portfolio/<slug>/_index.md`. The front matter is
 the data the cards and the structured data read from: `title`, `description`, `weight`,
-`featured`, `emoji`, `image`, `tags`, `action_label`, `action_url`, plus optional
-`app_category` (a Google `applicationCategory` value for Play apps) and `og_image`. `description` is
-required, and the build fails without it. The Markdown body is
-the long-form content of the project page. `hugo.toml` `[permalinks]` lifts these bundles
-to the site root, so `content/portfolio/glimpse/` is served at `/glimpse/`. They render
-with `layouts/portfolio/project.html`, which is selected by a `cascade` in
-`content/portfolio/_index.md`. Do not add a `layouts/portfolio/section.html`: it would
-also take over `/portfolio/`.
+`featured`, `emoji`, `tags`, `action_label`, `action_url`, plus optional `icon` (a 128×128
+WebP at `static/images/projects/<slug>-icon.webp`, set as
+`icon: "/images/projects/<slug>-icon.webp"`; falls back to `emoji` and also supplies the
+structured-data `"image"`), `badge` (featured card pill; defaults to the first tag),
+`app_category` (a Google `applicationCategory` value for Play apps), and `og_image`.
+`description` is required, and the build fails without it. The Markdown body is the
+long-form content of the project page. `hugo.toml` `[permalinks]` lifts these bundles to the
+site root, so `content/portfolio/glimpse/` is served at `/glimpse/`. They render with
+`layouts/portfolio/project.html`, which is selected by a `cascade` in
+`content/portfolio/_index.md`. Do not add a `layouts/portfolio/section.html`: it would also
+take over `/portfolio/`.
 
 - **The slug is a public URL.** Pick it once. Never rename it: Play Console privacy-policy
   links and search results point at it.

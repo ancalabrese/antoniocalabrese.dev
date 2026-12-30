@@ -14,8 +14,7 @@
 {{ with .Description }}{{ $description = . }}{{ else }}{{ with .Summary }}{{ $description = . | plainify | truncate 160 }}{{ end }}{{ end }}
 
 {{/* Share image — a page can set its own og_image (a ~1200x630 JPG/PNG). Project
-     heroes are not reused: they are WebP, which LinkedIn won't preview, and some are
-     small or transparent. */}}
+     icons are not reused: they are small square WebPs, not landscape share cards. */}}
 {{ $ogImage := .Site.Params.ogImage }}
 {{ with .Params.og_image }}{{ $ogImage = . }}{{ end }}
 

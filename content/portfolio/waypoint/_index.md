@@ -7,7 +7,6 @@ app_category: "UtilitiesApplication"
 featured: true
 emoji: "🛰️"
 icon: "/images/projects/waypoint-icon.webp"
-image: "/images/projects/waypoint-hero.webp"
 tags: ["Android", "Kotlin", "Compose"]
 action_label: "Download on Play"
 action_url: "https://play.google.com/store/apps/details?id=waypoint.gps.test"
