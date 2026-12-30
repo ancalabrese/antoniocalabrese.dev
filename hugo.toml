@@ -22,7 +22,7 @@ title = "Antonio Calabrese"
 
 [params]
   author = "Antonio Calabrese"
-  logo = "AC"
+  logoImage = "/images/logo-memoji.webp"
   subtitle = "Software Engineer"
   location = "London"
   jobTitle  = "Software Engineer & Indie Developer — Android & Go"

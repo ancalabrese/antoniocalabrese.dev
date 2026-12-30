@@ -1,7 +1,9 @@
 <nav role="navigation" aria-label="Main navigation">
     <div class="container">
         <div class="nav-container">
-            <a href="/" class="logo" aria-label="{{ .Site.Title }} - Home">{{ .Site.Params.logo }}</a>
+            <a href="/" class="logo" aria-label="{{ .Site.Title }} - Home">
+                <img src="{{ .Site.Params.logoImage }}" alt="" width="40" height="40" decoding="async">
+            </a>
             <ul class="nav-links" id="nav-menu">
                 {{ range .Site.Params.nav }}
                 <li>
