@@ -6,6 +6,7 @@ weight: 20
 app_category: "UtilitiesApplication"
 featured: true
 emoji: "🛰️"
+icon: "/images/projects/waypoint-icon.webp"
 image: "/images/projects/waypoint-hero.webp"
 tags: ["Android", "Kotlin", "Compose"]
 action_label: "Download on Play"

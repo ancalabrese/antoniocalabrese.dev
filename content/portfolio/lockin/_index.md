@@ -6,6 +6,7 @@ weight: 30
 app_category: "HealthApplication"
 featured: false
 emoji: "🔥"
+icon: "/images/projects/lockin-icon.webp"
 image: "/images/projects/lockin-hero.webp"
 tags: ["Android", "Kotlin", "Compose"]
 action_label: "Download on Play"

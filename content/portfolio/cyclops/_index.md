@@ -6,6 +6,7 @@ weight: 40
 app_category: "BusinessApplication"
 featured: true
 emoji: "📲"
+icon: "/images/projects/cyclops-icon.webp"
 image: "/images/projects/cyclops-hero.webp"
 tags: ["Android", "Kotlin", "Compose"]
 action_label: "Download on Play"

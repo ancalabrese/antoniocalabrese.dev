@@ -6,6 +6,7 @@ weight: 10
 app_category: "LifestyleApplication"
 featured: true
 emoji: "👻"
+icon: "/images/projects/glimpse-icon.webp"
 image: "/images/projects/glimpse-hero.webp"
 tags: ["Android", "Kotlin", "Widgets", "Customization"]
 action_label: "Download on Play"
