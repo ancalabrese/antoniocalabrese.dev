@@ -30,5 +30,5 @@
     {{ $s = merge $s (dict "programmingLanguage" "Kotlin") }}
   {{ end }}
 {{ end }}
-{{ with $p.Params.image }}{{ $s = merge $s (dict "image" (. | absURL)) }}{{ end }}
+{{ with $p.Params.icon }}{{ $s = merge $s (dict "image" (. | absURL)) }}{{ end }}
 {{ return $s }}

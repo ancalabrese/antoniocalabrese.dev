@@ -8,17 +8,16 @@
     </a>
 
     <header class="project-hero">
-      {{ with .Params.image }}
-      <div class="project-hero__media">
-        <img src="{{ . }}" alt="" fetchpriority="high">
+      <div class="project-hero__heading">
+        <div class="project-hero__icon{{ if .Params.icon }} project-hero__icon--img{{ end }}" aria-hidden="true">
+          {{ with .Params.icon }}
+          <img src="{{ . }}" alt="" width="60" height="60" decoding="async">
+          {{ else }}
+          <span>{{ .Params.emoji | default "✨" }}</span>
+          {{ end }}
+        </div>
+        <h1 class="project-hero__title">{{ .Title }}</h1>
       </div>
-      {{ else }}
-      <div class="project-hero__media project-hero__media--placeholder" aria-hidden="true">
-        {{ with .Params.emoji }}<span class="project-hero__emoji">{{ . }}</span>{{ end }}
-      </div>
-      {{ end }}
-
-      <h1 class="project-hero__title">{{ .Title }}</h1>
       <p class="project-hero__lead">{{ .Description }}</p>
 
       {{ with .Params.tags }}

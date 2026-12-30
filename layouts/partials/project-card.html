@@ -1,29 +1,39 @@
 {{ $p := .project }}
-{{ $featured := .featured }}
-<article class="project-card{{ if $featured }} project-card--featured{{ end }}">
-  {{ if $p.Params.image }}
-  <div class="project-card__image">
-    <img src="{{ $p.Params.image }}" alt="{{ $p.Title }}" loading="lazy">
-    <div class="project-card__image-overlay"></div>
+<article class="project-card">
+  <div class="project-card__header">
+    <div class="project-card__identity">
+      <div class="project-card__icon{{ if $p.Params.icon }} project-card__icon--img{{ end }}" aria-hidden="true">
+        {{ with $p.Params.icon }}
+        <img src="{{ . }}" alt="" width="40" height="40" decoding="async">
+        {{ else }}
+        <span>{{ $p.Params.emoji | default "✨" }}</span>
+        {{ end }}
+      </div>
+      <h3 class="project-card__title">
+        <a href="{{ $p.RelPermalink }}" class="project-card__link"
+           onclick="gtag('event', 'project_click', { project_name: '{{ $p.Title }}', url: '{{ $p.RelPermalink }}' })">
+          {{ $p.Title }}
+        </a>
+      </h3>
+    </div>
+    {{ $badge := $p.Params.badge }}
+    {{ if not $badge }}
+      {{ with $p.Params.tags }}{{ $badge = index . 0 }}{{ end }}
+    {{ end }}
+    {{ with $badge }}
+    <span class="project-card__badge">{{ . }}</span>
+    {{ end }}
   </div>
-  {{ else }}
-  <div class="project-card__image project-card__image--placeholder">
-    <div class="project-card__placeholder-gradient"></div>
-    {{ with $p.Params.emoji }}<span class="project-card__emoji">{{ . }}</span>{{ end }}
+
+  <p class="project-card__description">{{ $p.Description }}</p>
+
+  {{ with $p.Params.tags }}
+  {{ $chips := slice }}
+  {{ range . }}{{ if ne . $badge }}{{ $chips = $chips | append . }}{{ end }}{{ end }}
+  {{ with $chips }}
+  <div class="project-card__chips">
+    {{ range . }}<span class="chip">{{ . }}</span>{{ end }}
   </div>
   {{ end }}
-  <div class="project-card__body">
-    <h3 class="project-card__title">{{ with $p.Params.emoji }}<span class="project-card__title-emoji">{{ . }}</span> {{ end }}{{ $p.Title }}</h3>
-    <p class="project-card__description">{{ $p.Description }}</p>
-    {{ with $p.Params.tags }}
-    <div class="project-card__chips">
-      {{ range . }}<span class="chip">{{ . }}</span>{{ end }}
-    </div>
-    {{ end }}
-    <a href="{{ $p.RelPermalink }}" class="project-card__action" aria-label="View project: {{ $p.Title }}"
-       onclick="gtag('event', 'project_click', { project_name: '{{ $p.Title }}', url: '{{ $p.RelPermalink }}' })">
-      View project
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg>
-    </a>
-  </div>
+  {{ end }}
 </article>

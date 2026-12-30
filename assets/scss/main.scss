@@ -640,27 +640,28 @@ section {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.85rem;
 
   &--more {
-    margin-top: 1.5rem;
+    margin-top: 2.5rem;
   }
 }
 
 .projects-featured-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
+  gap: 1rem;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
   }
 }
 
-.projects-grid {
+.projects-list-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
+  gap: 0.5rem 1.25rem;
+  margin: 0 -0.75rem;
 
   @media (max-width: 1024px) {
     grid-template-columns: repeat(2, 1fr);
@@ -671,122 +672,87 @@ section {
   }
 }
 
-// Project card
+// Featured project card (icon + title + badge + description)
 .project-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 20px;
-  overflow: hidden;
-  background:
-    linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
-    linear-gradient(135deg, var(--primary-color), var(--secondary-color)) border-box;
-  border: 1px solid transparent;
-  transition: box-shadow 0.3s ease;
+  gap: 0.85rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 18px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 
   &:hover {
+    transform: translateY(-2px);
+    background:
+      linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
+      linear-gradient(135deg, var(--primary-color), var(--secondary-color)) border-box;
+    border-color: transparent;
     box-shadow:
-      0 0 0 1px rgba(0, 212, 255, 0.8),
-      0 0 20px rgba(0, 212, 255, 0.5),
-      0 0 50px rgba(157, 80, 187, 0.35);
+      0 0 0 1px color-mix(in srgb, var(--primary-color) 45%, transparent),
+      0 10px 30px color-mix(in srgb, var(--primary-color) 16%, transparent),
+      0 0 36px color-mix(in srgb, var(--secondary-color) 18%, transparent);
   }
 
-  // Keyboard parity: focusing the action link rings the whole card
-  &:has(.project-card__action:focus-visible) {
+  &:has(.project-card__link:focus-visible) {
     outline: 2px solid var(--secondary-color);
     outline-offset: 3px;
   }
 
-  &__image {
-    position: relative;
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__identity {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    background: var(--bg-primary);
-    height: 140px;
+    font-size: 1.35rem;
+    line-height: 1;
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    &-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, var(--bg-secondary) 0%, transparent 60%);
+    &--img {
+      background: transparent;
+      border-color: transparent;
     }
-  }
-
-  &__image--placeholder {
-    height: 140px;
-    background: var(--bg-primary);
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  &__placeholder-gradient {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(0, 212, 255, 0.08) 0%, rgba(157, 80, 187, 0.08) 100%);
-  }
-
-  &__emoji {
-    position: relative;
-    font-size: 3.5rem;
-    line-height: 1;
-    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
-  }
-
-  &__body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 1rem 1.25rem 1.25rem;
-    gap: 0.5rem;
   }
 
   &__title {
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--text-primary);
-    line-height: 1.3;
+    line-height: 1.25;
   }
 
-  &__title-emoji {
-    font-style: normal;
-  }
-
-  &__description {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    flex: 1;
-  }
-
-  &__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  &__action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 0.5rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  &__link {
+    color: inherit;
     text-decoration: none;
-    transition: gap 0.2s ease;
 
-    // Stretch this link over the whole card so a tap anywhere follows it.
-    // Keeps one real <a> in the markup — no nested links, no JS, and
-    // right-click / "open in new tab" / middle-click all still work.
     &::after {
       content: "";
       position: absolute;
@@ -794,13 +760,114 @@ section {
       z-index: 1;
     }
 
-    svg {
-      flex-shrink: 0;
-      color: var(--secondary-color);
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+
+  &__description {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.15rem;
+  }
+}
+
+// Borderless project list item ("More" section)
+.project-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.75rem;
+  border-radius: 14px;
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background: var(--glass-bg);
+    transform: translateY(-1px);
+
+    .project-row__title {
+      color: var(--primary-color);
+    }
+  }
+
+  &:has(.project-row__link:focus-visible) {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 1.15rem;
+    line-height: 1;
+    margin-top: 0.1rem;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    &:hover {
-      gap: 0.6rem;
+    &--img {
+      background: transparent;
+      border-color: transparent;
+    }
+  }
+
+  &__content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  &__title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    transition: color 0.2s ease;
+  }
+
+  &__link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
     }
 
     &:focus-visible {
@@ -808,27 +875,10 @@ section {
     }
   }
 
-  // Featured variant — slightly more prominent than regular
-  &--featured {
-    .project-card__image {
-      height: 200px;
-    }
-
-    .project-card__image--placeholder {
-      height: 200px;
-    }
-
-    .project-card__body {
-      padding: 1.25rem 1.5rem 1.5rem;
-    }
-
-    .project-card__title {
-      font-size: 1.2rem;
-    }
-
-    .project-card__description {
-      font-size: 0.95rem;
-    }
+  &__description {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
   }
 }
 
@@ -966,36 +1016,37 @@ section {
   align-items: flex-start;
   gap: 0.85rem;
 
-  &__media {
-    width: 100%;
-    // Every hero image is 2.048:1; reserving the box up front avoids a layout shift
-    aspect-ratio: 1024 / 500;
-    margin-bottom: 0.75rem;
-    border-radius: 20px;
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    background:
-      linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
-      linear-gradient(135deg, var(--primary-color), var(--secondary-color)) border-box;
-    border: 1px solid transparent;
+    font-size: 2rem;
+    line-height: 1;
 
     img {
-      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    &--placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 3 / 1;
+    &--img {
+      background: transparent;
+      border-color: transparent;
     }
-  }
-
-  &__emoji {
-    font-size: clamp(3.5rem, 10vw, 5rem);
-    line-height: 1;
   }
 
   &__title {

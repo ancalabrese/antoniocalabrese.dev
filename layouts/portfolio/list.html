@@ -30,16 +30,16 @@
       <div class="projects-section__label">🚀 Featured</div>
       <div class="projects-featured-grid">
         {{ range first 4 $featured }}
-          {{ partial "project-card.html" (dict "project" . "featured" true) }}
+          {{ partial "project-card.html" (dict "project" .) }}
         {{ end }}
       </div>
       {{ end }}
 
       {{ if $others }}
       <div class="projects-section__label projects-section__label--more">🛠️ More</div>
-      <div class="projects-grid">
+      <div class="projects-list-grid">
         {{ range $others }}
-          {{ partial "project-card.html" (dict "project" . "featured" false) }}
+          {{ partial "project-row.html" (dict "project" .) }}
         {{ end }}
       </div>
       {{ end }}

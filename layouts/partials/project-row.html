@@ -1,0 +1,19 @@
+{{ $p := .project }}
+<article class="project-row">
+  <div class="project-row__icon{{ if $p.Params.icon }} project-row__icon--img{{ end }}" aria-hidden="true">
+    {{ with $p.Params.icon }}
+    <img src="{{ . }}" alt="" width="36" height="36" loading="lazy" decoding="async">
+    {{ else }}
+    <span>{{ $p.Params.emoji | default "✨" }}</span>
+    {{ end }}
+  </div>
+  <div class="project-row__content">
+    <h3 class="project-row__title">
+      <a href="{{ $p.RelPermalink }}" class="project-row__link"
+         onclick="gtag('event', 'project_click', { project_name: '{{ $p.Title }}', url: '{{ $p.RelPermalink }}' })">
+        {{ $p.Title }}
+      </a>
+    </h3>
+    <p class="project-row__description">{{ $p.Description }}</p>
+  </div>
+</article>
