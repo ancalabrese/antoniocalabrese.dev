@@ -1484,3 +1484,16 @@ section {
     margin-bottom: 1.75rem;
   }
 }
+
+// Footer
+.site-footer {
+  background: color-mix(in srgb, var(--bg-primary) 30%, transparent);
+  padding: 2rem 0;
+  text-align: center;
+  border-top: 1px solid var(--glass-border);
+
+  p {
+    color: var(--text-secondary);
+    margin: 0;
+  }
+}
