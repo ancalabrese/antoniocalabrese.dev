@@ -58,6 +58,7 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: 40px;
 }
 
 .logo {
@@ -72,7 +73,7 @@ nav {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: var(--text-primary);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   }
 
   &:hover {
@@ -89,6 +90,7 @@ nav {
   display: flex;
   gap: 2rem;
   list-style: none;
+  margin-left: auto;
   
   a {
     color: var(--text-primary);
@@ -599,6 +601,7 @@ section {
   
   .mobile-menu-btn {
     display: block;
+    margin-left: auto;
   }
   
   .cta-buttons {
